@@ -76,6 +76,34 @@ int main()
 	// TODO: Print the total number of plays
 	std::cout << std::endl << "Total number of plays:" << std::endl;
 
+	// The accumulate() function (part of the numeric library) takes a range of elements, an initial value, and a binary function, and returns the result of
+	// applying the binary function to the initial value and each element in the range, in order.
+	// (beginning of range, end of range, initial value, binary function)
+	int total_plays = std::accumulate(tracks.begin(), tracks.end(), 0, [](int sum, const track& t) -> int
+		{
+			return sum + t.get_plays();
+		});
+	std::cout << total_plays << std::endl;
+
 	// TODO: Print the first track from the 1980s
 	std::cout << std::endl << "First track from the 1980s:" << std::endl;
+
+	// The find_if() function (part of the algorithm library) takes a range of elements and a predicate function, and returns an iterator to the first element in
+	// the range that satisfies the predicate. If no such element is found, it returns an iterator to the end of the range.
+	//  (beginning of range, end of range, function)
+	std::vector<track>::iterator it = std::find_if(tracks.begin(), tracks.end(), [](const track& t) -> bool
+		{
+			return t.get_year() >= 1980 && t.get_year() < 1990;
+		});
+	//auto it = ... also works, only for local variables
+
+	// If find_if() returns an iterator to the end of the range, it means that no element in the range satisfied the predicate.
+	if (it != tracks.end())
+	{
+		it->print();
+	}
+	else
+	{
+		std::cout << "No tracks from the 1980's found." << std::endl;
+	}
 }
