@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="LE11.cpp">
+    <ClCompile Include="PA6.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
